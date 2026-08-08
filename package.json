@@ -1,0 +1,13 @@
+{
+  "name": "github-developer-explorer",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "js/app.js",
+  "scripts": {
+    "start": "node js/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
