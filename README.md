@@ -19,7 +19,6 @@ Features :
 
 The folder structure looks like this graphically:
 📦github-developer-explorer
- ┣ 📂.git
  ┣ 📂js
  ┃ ┣ 📜analytics.js
  ┃ ┣ 📜app.js
