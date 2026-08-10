@@ -71,10 +71,10 @@ export async function atLeatOneStar(repos){
 }
 
 export async function sortByStars(repos){
-    const starredRepos = [...repos].sort((a,b) => b.stargazers_count - a.stargazers_count);
-    const mostStarred = starredRepos[0];
-    const fiveMostStarred = starredRepos.slice(0,4);
-    return {starredRepos, mostStarred, fiveMostStarred};
+    const starSorted = [...repos].sort((a,b) => b.stargazers_count - a.stargazers_count);
+    const mostStarred = starSorted[0];
+    const fiveMostStarred = starSorted.slice(0,4);
+    return {starSorted, mostStarred, fiveMostStarred};
 }
 
 export async function sortByName(repos){
@@ -89,14 +89,55 @@ export async function sortByRecentUpdate(repos){
     return mostRecentlyUpdated;
 }
 
-export async function accountAge(repos){
-    const age = new Map();
+export async function reposAge(repos){
+    const reposage = new Map();
     repos.forEach((repo) => {
         const years = (new Date() - new Date(repo.created_at)) / (1000 * 60 * 60 * 24 * 365.25);
-        age.set(repo.name, years );
+        reposage.set(repo.name, years );
     });
-    return age;
+    return reposage;
+};
+
+export async function accountAge(profile){
+    const years = Math.floor((new Date() - new Date(profile.created_at)) / (1000 * 60 * 60 * 24 * 365.25));
+    return years;
 }
+
+
+
+export async function displayProfileInfo(element1, accountAge, profile, name, login , showBio , showCompany , showLocation , followers, following, public_repos, created_at, html_url){
+    const ageOfAccount = await accountAge(profile);
+    element1.textContent = `-------------------------------------------------
+Profile Information:
+Developer: ${name} (@${login})
+Location: ${showLocation}
+Followers: ${followers}
+Following: ${following}
+Bio: ${showBio}
+Company: ${showCompany}
+Public repositories: ${public_repos}
+Member since: ${new Date(created_at).toLocaleDateString()}
+Account age: approximately ${ageOfAccount} years
+Profile URL: ${html_url}
+--------------------------------------------------`;
+}
+
+export async function displayRepoInfo(element2,numberOfRepos, totalStars, totalForks, mostUsedLanguage, uniqueLanguages, mostStarred, fiveMostStarred){
+    element2.textContent = `-------------------------------------------------
+Repository Information:
+Total Repositories: ${numberOfRepos}
+Total Stars: ${totalStars}
+Total Forks: ${totalForks}
+Most Used Language: ${mostUsedLanguage}
+Unique Languages: ${[...uniqueLanguages].join(", ")}
+Most Starred Repository: ${mostStarred.name} with ${mostStarred.stargazers_count} stars
+Five Most Starred Repositories: ${fiveMostStarred.map((repo,index) => `\n ${index + 1}. ${repo.name} : ${repo.stargazers_count} stars`)}
+--------------------------------------------------`;
+}
+
+
+
+
 
 
 // Developer: Example Developer (@example)

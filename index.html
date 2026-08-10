@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./index.css">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main">
+        <div id="container">
+            <h1>GITHUB DEVELOPER EXPLORER</h1>
+            <div class="profile">
+                <pre id="profile"></pre>
+                <img id="avatar" src="" alt="UserAvatar">
+            </div>
+            <div class="repos">
+                <pre id="repos"></pre>
+            </div>
+            <div class="input">
+                <input type="text" id="username" placeholder="Enter GitHub username">
+                <button id="fetchButton">Fetch Data</button>
+            </div>
+            <div id="buttons"> 
+                <button id="star">Filter by Stars</button>
+                <button id="name">Filter by Name</button>
+                <button id="recent">Filter by Recent Update</button>
+                <button id="notForks">Filter by Not Forks</button>
+                <button id="oneStar">Filter at least one star</button>
+            </div>
+        </div>
+        <div id="sortedContainer">
+            <pre id="sortedStars"></pre>
+            <pre id="sortedName"></pre>
+            <pre id="sortedRecent"></pre>
+            <pre id="shownotForks"></pre>
+            <pre id="showOneStar"></pre>
+        </div>
+    </div>
+</body>
+<script type="module" src="./js/app.js"></script>
+</html>

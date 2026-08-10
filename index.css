@@ -1,0 +1,42 @@
+#main{
+  display: flex;
+  flex-direction: row;
+  gap: 100px;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+#sortedContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#avatar {
+  width: 150px;
+  height: 150px;
+  display: none;
+}
+#buttons{
+  width: 450px;
+  line-height: 1.5;
+}
+
+.profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.repos {
+  width: min(525px, 90vw);
+  box-sizing: border-box;
+}
+.input { 
+    margin-bottom: 20px;
+}
